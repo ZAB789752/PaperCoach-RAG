@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>账户中心 · 论文写作协作</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;font:16px/1.6 "Microsoft YaHei",sans-serif;color:#142d46}
+main,nav{width:min(1020px,93%);margin:auto}header{background:#122c49;color:white}nav,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:18px 0;font-size:19px}nav a{font-size:15px;color:#daedff;text-decoration:none}
+h1{font-size:30px;margin:28px 0 0}h2{font-size:21px;margin:0 0 16px}p{margin:6px 0 18px;color:#526881}
+.panel{padding:26px 30px;background:white;border:1px solid #d5dfeb;border-radius:12px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 24px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600}input,button{font:inherit;border:1px solid #b7c8db;border-radius:6px;padding:9px 14px;min-width:0}input{font-weight:400;color:#162e45}input:focus{outline:2px solid #5091dd}
+button{color:#264c70;background:white;font-weight:600;cursor:pointer}button:hover{background:#edf4fc}button[aria-pressed=true],button.primary{background:#1957ac;color:white;border-color:#1957ac}
+button.danger{font-size:14px;color:#a52a31;border-color:#d6a5a8;padding:5px 10px}.actions{justify-content:flex-start;margin-top:22px}
+#notice{background:#e2f4ee;color:#165542;border-left:4px solid #23886f;padding:12px 17px;margin-top:16px}#notice.bad{background:#fdecec;color:#8f2831;border-color:#b93643}
+#badge{font-size:16px;color:#215697;background:#e6effc;border-radius:6px;padding:5px 12px}
+#admin{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%;text-align:left}th,td{padding:12px 8px;white-space:nowrap;border-bottom:1px solid #dce5ef}th{background:#eff4fa;color:#34546e}
+.note{font-size:14px;color:#53697e}.panel p{font-size:15px}[hidden]{display:none!important}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.panel{padding:18px}nav{font-size:16px}h1{font-size:25px}}
+</style></head><body>
+<header><nav><b>论文写作协作　 /　账户中心</b><a href="/">写作工作台 →</a></nav></header>
+<main><div class="line"><h1 id="title">登录与注册</h1><span id="badge">本机教学环境</span></div>
+<p id="info">注册后以学生身份登录。教师与管理员使用预设账号。</p>
+<div id="notice" role="status" hidden></div>
+<section class="panel" id="entry">
+<div class="line"><h2>账号信息</h2><div><button id="loginMode" aria-pressed="true">登录</button> <button id="registerMode" aria-pressed="false">学生注册</button></div></div>
+<form id="auth"><div class="grid"><label>学号或账号<input id="account" required maxlength="20" autocomplete="username"></label>
+<label>密码<input id="pass" type="password" maxlength="128" required autocomplete="current-password"></label></div>
+<div class="grid" hidden id="extra" style="margin-top:16px"><label>姓名<input id="regname" maxlength="50"></label>
+<label>班级<input id="regclass" maxlength="50"></label><label>邮箱<input id="regemail" type="email" maxlength="100"></label></div>
+<div class="actions"><button id="submit" class="primary">登录</button><span class="note" id="hint">本页的登录凭据在刷新时清除。</span></div></form></section>
+<section id="profile" class="panel" hidden><div class="line"><h2>个人资料</h2><b id="identity"></b></div>
+<p>学号和角色由系统维护。可修改姓名、班级与邮箱。</p>
+<form id="edit"><div class="grid"><label>姓名<input id="name" required maxlength="50"></label>
+<label>班级<input id="className" required maxlength="50"></label>
+<label>邮箱<input id="email" type="email" required maxlength="100"></label></div>
+<div class="actions"><button class="primary">保存修改</button><button type="button" id="refreshMe">从数据库重读</button></div></form></section>
+<section id="admin" class="panel" hidden><div class="line"><h2>用户管理</h2><button id="refresh">刷新列表</button></div>
+<p>只能删除没有关联记录的学生。已有论文或协作记录的账号由数据库外键保护。</p>
+<table><thead><tr><th>ID</th><th>学号 / 工号</th><th>姓名</th><th>角色</th><th>班级</th><th>邮箱</th><th>操作</th></tr></thead><tbody id="users"></tbody></table></section>
+<button id="logout" hidden>退出本页账号</button>
+<p class="note" style="margin-top:20px">本页仅用于本机演示。临时库关闭后数据会清除，请勿录入真实个人信息。工作台单独验证身份。</p>
+</main><script src="/accounts.js"></script></body></html>
