@@ -1,0 +1,7 @@
+*
+!.gitignore
+!PaperCoach.java
+!Evaluation.java
+!source.txt
+!README.md
+!.env.example
